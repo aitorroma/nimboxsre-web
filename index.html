@@ -1240,7 +1240,10 @@
           submit.disabled = true;
           message('Enviando solicitud…');
           var data = Object.fromEntries(new FormData(form).entries());
-          data.source = 'nimboxsre.com';
+          // El origen de la campaña viaja en «source», que el CRM ya guarda en la descripción.
+          var params = new URLSearchParams(location.search);
+          var utm = ['utm_source','utm_medium','utm_campaign'].map(function(k){ return params.get(k); }).filter(Boolean).join('/');
+          data.source = ('nimboxsre.com' + (utm ? ' · ' + utm : '')).slice(0, 120);
           fetch(webhookUrl, { method:'POST', mode:'cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) })
             .then(function(response){ if(!response.ok) throw new Error('Webhook response was not OK'); return response; })
             .then(function(){ form.reset(); message('Gracias. Hemos recibido tu solicitud y te contactaremos pronto.', 'success'); })
