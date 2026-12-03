@@ -164,6 +164,12 @@
       .shape { position:absolute; background:var(--accent); width:82%; height:66%; top:50%; right:0; transform:translateY(-50%); clip-path:polygon(18% 0,100% 0,100% 100%,0 82%); }
       .product-shot { position:relative; z-index:1; width:112%; margin:0 0 0 -42px; border:1px solid var(--line); background:#fff; box-shadow:17px 18px 0 var(--ink); overflow:hidden; }
       .product-shot img { display:block; width:100%; height:auto; }
+      .shot-video { display:block; position:relative; } .shot-video img { transition:filter .2s; } .shot-video:hover img { filter:brightness(.9); }
+      .shot-play { position:absolute; left:50%; top:50%; width:92px; height:92px; margin:-46px 0 0 -46px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 10px rgba(189,51,31,.2),0 12px 30px rgba(17,18,21,.3); transition:transform .2s; }
+      .shot-play::after { content:""; position:absolute; left:36px; top:25px; border-style:solid; border-width:21px 0 21px 33px; border-color:transparent transparent transparent #fff; }
+      .shot-video:hover .shot-play { transform:scale(1.08); }
+      .shot-label { position:absolute; left:16px; bottom:16px; padding:9px 14px; background:var(--ink); color:#fff; font:600 .84rem/1.2 "DM Sans",sans-serif; }
+      @media (max-width:620px) { .shot-play { transform:scale(.72); } .shot-label { left:8px; bottom:8px; padding:6px 10px; font-size:.74rem; } }
 
       /* ---------- section scaffolding ---------- */
       section h2 { font-size:clamp(2.1rem,4.4vw,4rem); font-weight:500; letter-spacing:-.06em; line-height:1.02; margin:14px 0 24px; }
@@ -597,9 +603,9 @@
           </div>
           <div class="hero-note"><span>●</span> <span>Agente con <b>autodescubrimiento</b> — un solo comando, detecta todo solo. Ejecuta runbooks en cualquier host, <b>incluso tras CGNAT</b>.</span></div>
         </div>
-        <div class="hero-art" aria-label="Panel de rendimiento y SLA de agentes en NimBox SRE">
+        <div class="hero-art">
           <div class="shape"></div>
-          <figure class="product-shot"><img src="assets/agent-performance-1200.webp" srcset="assets/agent-performance-768.webp 768w, assets/agent-performance-1200.webp 1200w" sizes="(max-width: 720px) 100vw, 58vw" width="1200" height="616" alt="Panel de rendimiento, KPI y SLA de agentes de NimBox SRE" loading="eager" fetchpriority="high" /></figure>
+          <figure class="product-shot"><a class="shot-video" href="/video/" aria-label="Ver el vídeo de NimBox SRE, cuatro minutos"><img src="assets/panel-estado-1200.webp" srcset="assets/panel-estado-768.webp 768w, assets/panel-estado-1200.webp 1200w" sizes="(max-width: 720px) 100vw, 58vw" width="1200" height="616" alt="Panel de estado de NimBox SRE con servidores de ejemplo" fetchpriority="high"><span class="shot-play" aria-hidden="true"></span><span class="shot-label" aria-hidden="true">Ver el vídeo · 4 min</span></a></figure>
         </div>
       </section>
 
